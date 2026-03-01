@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VGX Console Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <h1>VGX Matte Console</h1>
+      <nav class="tabs">
+        <button class="tab active" data-tab="main">Main</button>
+        <button class="tab" data-tab="info">Info</button>
+        <button class="tab" data-tab="about">About</button>
+        <button class="tab" data-tab="accounts">Accounts</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="main" class="panel active">
+        <h2>Main</h2>
+        <p>Simulation ID: <strong id="simId">RXZPYNUFJK:6h8mdrpn4a</strong></p>
+        <p>Runtime: <strong id="runtime">00:00:00</strong></p>
+        <p>Auto-generation pace: <strong>20 simulated accounts in 20 minutes</strong>.</p>
+        <button id="startGeneration">Start 20/20 Auto Generation</button>
+      </section>
+
+      <section id="info" class="panel">
+        <h2>Info</h2>
+        <p>This is a fictional, offline demo interface with generated data only.</p>
+        <ul id="accountList" class="list"></ul>
+      </section>
+
+      <section id="about" class="panel">
+        <h2>About</h2>
+        <p>Theme: matte black / gray / green.</p>
+        <p>All generated account/key/BKD content is fictional and non-repeating.</p>
+      </section>
+
+      <section id="accounts" class="panel">
+        <h2>Accounts</h2>
+        <div class="button-grid">
+          <button id="generateUnlimited">generate Unlimited VGX KEY</button>
+          <button id="generateLimited">generate limited VGX KEY</button>
+          <button id="generateBKD1">Generate BKD FILE #1</button>
+          <button id="generateBKD2">Generate BKD FILE #2</button>
+          <button id="pasteProxy">Paste Proxy</button>
+        </div>
+        <pre id="output" class="output"></pre>
+      </section>
+    </main>
+
+    <footer>
+      <div>Character Set: <span id="charSet">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789:-_</span></div>
+    </footer>
+  </div>
+
+  <div id="accessOverlay" class="overlay">
+    <div class="card">
+      <h2>Access Required</h2>
+      <p>Enter application access key:</p>
+      <input id="accessInput" type="password" placeholder="XXXXXX-XXXXXX-XXXX-XXXX" />
+      <button id="submitAccess">Log in</button>
+      <p id="accessError" class="error hidden">Invalid access key. App access denied.</p>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="overlay hidden">
+    <div class="card">
+      <h2 id="loadingTitle">Loading...</h2>
+      <div class="loader"></div>
+      <p id="loadingText">Preparing secure environment...</p>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay hidden">
+    <div class="card">
+      <h3 id="modalTitle">Input</h3>
+      <textarea id="modalInput" rows="7" placeholder="Enter one account per line"></textarea>
+      <div class="button-row">
+        <button id="modalConfirm">Confirm</button>
+        <button id="modalCancel" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
